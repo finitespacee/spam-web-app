@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Message Repeater</title>
+</head>
+<body>
+    <h1>Message Spammer (Web Version)</h1>
+    <form method="POST">
+        <label>Enter your text:</label><br>
+        <input type="text" name="word" required><br><br>
+
+        <label>Number of times to repeat:</label><br>
+        <input type="number" name="times" min="1" required><br><br>
+
+        <input type="submit" value="Repeat Message">
+    </form>
+
+    {% if result %}
+        <h2>Generated Messages:</h2>
+        <textarea rows="10" cols="50">
+{% for msg in result %}
+{{ msg }}
+{% endfor %}
+        </textarea>
+        <p>Copy and paste these wherever you like.</p>
+    {% endif %}
+</body>
+</html>
